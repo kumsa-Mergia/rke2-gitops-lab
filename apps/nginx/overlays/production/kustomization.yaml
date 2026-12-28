@@ -6,8 +6,7 @@ resources:
 
 images:
   - name: nginx
-    newTag: "1.27-alpine"
-    
+    newTag: "1.31.11"   
 namespace: gitops-demo-prod
 
 patches:

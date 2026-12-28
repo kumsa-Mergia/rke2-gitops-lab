@@ -4,6 +4,10 @@ kind: Kustomization
 resources:
   - ../../base
 
+images:
+  - name: nginx
+    newTag: "1.31.11"
+    
 patches:
   - target:
       group: apps

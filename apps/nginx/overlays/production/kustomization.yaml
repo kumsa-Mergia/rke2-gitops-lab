@@ -4,6 +4,10 @@ kind: Kustomization
 resources:
   - ../../base
 
+images:
+  - name: nginx
+    newTag: "1.27-alpine"
+    
 namespace: gitops-demo-prod
 
 patches:

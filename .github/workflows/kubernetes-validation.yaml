@@ -1,0 +1,28 @@
+
+name: Kubernetes Manifest Validation
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    name: Validate Kubernetes Manifests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Kustomize
+        uses: imranismail/setup-kustomize@v2
+
+      - name: Build Dev manifests
+        run: kustomize build apps/nginx/overlays/dev
+
+      - name: Build Production manifests
+        run: kustomize build apps/nginx/overlays/production

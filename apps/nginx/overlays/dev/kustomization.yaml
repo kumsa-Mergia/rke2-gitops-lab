@@ -6,7 +6,7 @@ resources:
 
 images:
   - name: nginx
-    newTag: "1.29.4"
+    newTag: "1.31.11"
     
 patches:
   - target:
